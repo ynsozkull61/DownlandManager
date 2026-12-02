@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<style>
+  body { font: 13px "Segoe UI", system-ui, sans-serif; width: 340px; margin: 0; padding: 12px; color: #1d2733; }
+  h1 { font-size: 15px; margin: 0 0 8px; display: flex; align-items: center; gap: 8px; }
+  h1 img { width: 20px; height: 20px; }
+  h2 { font-size: 13px; margin: 12px 0 6px; }
+  .status { padding: 6px 8px; border-radius: 6px; margin-bottom: 8px; background: #eef1f5; }
+  .on { background: #e3f6e8; color: #1e7b34; }
+  .off { background: #fdecea; color: #a8322a; }
+  label { display: flex; align-items: center; gap: 6px; margin: 5px 0; }
+  textarea { width: 100%; box-sizing: border-box; height: 64px; font: 12px monospace; }
+  input[type=number] { width: 80px; }
+  small { color: #66727f; }
+  button { padding: 5px 12px; cursor: pointer; }
+  .primary { width: 100%; padding: 8px; color: #fff; border: 0; border-radius: 6px; font-weight: 600;
+             background: linear-gradient(#3aa0ff, #1257c9); }
+  .primary:disabled { opacity: .5; cursor: default; }
+  ul { list-style: none; padding: 0; margin: 6px 0 0; max-height: 170px; overflow: auto; }
+  li { display: flex; gap: 6px; align-items: center; padding: 4px 0; border-bottom: 1px solid #eef1f5; }
+  li .u { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12px; }
+  li .k { font-size: 11px; font-weight: 600; color: #fff; background: #1257c9; border-radius: 4px; padding: 2px 5px; }
+  li button { padding: 2px 8px; font-size: 12px; }
+  details { margin-top: 10px; }
+  summary { cursor: pointer; font-weight: 600; }
+</style>
+</head>
+<body>
+  <h1><img src="icons/icon32.png" alt="">HızlıIndir</h1>
+  <div id="status" class="status">Kontrol ediliyor…</div>
+
+  <button id="grab" class="primary">⬇ Bu sayfadaki videoyu indir</button>
+  <div id="result"><small></small></div>
+
+  <h2>Sayfada yakalanan medya</h2>
+  <ul id="streams"><li><small>Henüz bir şey yakalanmadı. Videoyu oynatmayı deneyin.</small></li></ul>
+
+  <details>
+    <summary>Ayarlar</summary>
+    <label><input type="checkbox" id="enabled"> İndirmeleri yakala</label>
+    <label><input type="checkbox" id="showButton"> Videoların üstünde indirme butonu göster</label>
+    <label><input type="checkbox" id="captureAll"> Tüm dosya türlerini yakala</label>
+    <div><small>Yakalanacak uzantılar:</small></div>
+    <textarea id="exts"></textarea>
+    <label>Port: <input type="number" id="port" min="1024" max="65535"></label>
+    <button id="save">Kaydet</button> <span id="saved"></span>
+  </details>
+  <script src="popup.js"></script>
+</body>
+</html>
